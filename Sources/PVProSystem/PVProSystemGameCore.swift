@@ -50,19 +50,27 @@ open class PVProSystemCore: PVEmulatorCore, @unchecked Sendable {
 
 extension PVProSystemCore: CoreActions {
 
+    private var difficultyActionStyle: CoreActionAlertStyle {
+        #if os(macOS)
+        return .informational
+        #else
+        return .default
+        #endif
+    }
+
     public var coreActions: [CoreAction]? {
         [
             CoreAction(
                 title: "Toggle Left Difficulty (\(_bridge.leftDifficultyIsAdvanced ? "A" : "B"))",
                 requiresReset: false,
                 options: nil,
-                style: .default
+                style: difficultyActionStyle
             ),
             CoreAction(
                 title: "Toggle Right Difficulty (\(_bridge.rightDifficultyIsAdvanced ? "A" : "B"))",
                 requiresReset: false,
                 options: nil,
-                style: .default
+                style: difficultyActionStyle
             )
         ]
     }
